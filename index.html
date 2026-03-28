@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="/">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="adCode Digital - Engineering Growth. Coding Excellence. The modern agency for App Development, Digital Advertising, and High-Impact Media Production.">
+  <meta name="keywords" content="flutter, app development, digital advertising, media production, adcode">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="adCode | Engineering Growth">
+  <meta property="og:description" content="The modern agency for App Development, Digital Advertising, and High-Impact Media Production.">
+  <meta property="og:type" content="website">
+
+  <!-- Preconnect for Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <title>adCode | Engineering Growth</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background-color: #0B0E14;
+      font-family: 'Inter', sans-serif;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      background: #0B0E14;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease;
+    }
+    .loader-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: #F0F4FF;
+      letter-spacing: -1px;
+      margin-bottom: 32px;
+    }
+    .loader-logo span { color: #00F5FF; }
+    .loader-bar {
+      width: 200px;
+      height: 2px;
+      background: #1A1F2E;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .loader-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #7B61FF, #00F5FF);
+      border-radius: 2px;
+      animation: loadProgress 1.8s ease forwards;
+    }
+    .loader-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #4A5568;
+      letter-spacing: 2px;
+      margin-top: 16px;
+      text-transform: uppercase;
+    }
+    @keyframes loadProgress {
+      0% { width: 0%; }
+      60% { width: 75%; }
+      100% { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading-screen">
+    <div class="loader-logo">ad<span>Code</span></div>
+    <div class="loader-bar">
+      <div class="loader-bar-fill"></div>
+    </div>
+    <div class="loader-status">Initializing System...</div>
+  </div>
+
+  <script src="flutter_bootstrap.js" async></script>
+  <script>
+    window.addEventListener('flutter-first-frame', function() {
+      var loader = document.getElementById('loading-screen');
+      if (loader) {
+        loader.style.opacity = '0';
+        setTimeout(function() { loader.remove(); }, 500);
+      }
+    });
+  </script>
+</body>
+</html>
